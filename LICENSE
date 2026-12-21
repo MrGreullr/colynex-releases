@@ -1,0 +1,28 @@
+﻿Colynex Enterprise Software License
+Copyright (c) 2026 Colynex. All rights reserved.
+
+This repository distributes compiled binary packages, container images, and
+installation utilities for the Colynex Enterprise HR, Attendance, Payroll,
+and Expenses Platform.
+
+1. PROPRIETARY RIGHTS
+   Colynex and all associated documentation, compiled binaries, and container
+   images are proprietary intellectual property protected by copyright law
+   (including ONDA software registration) and international treaties.
+
+2. PERMITTED USE
+   You may download, install, and execute the distributed binaries solely in
+   accordance with a valid Colynex Enterprise License issued for your
+   organization. Core evaluation or licensed modules operate strictly under
+   the terms and duration of your active license key.
+
+3. RESTRICTIONS
+   Unless expressly authorized in writing by Colynex, you may not:
+   - Redistribute, resell, rent, lease, or sublicense the software or binaries;
+   - Decompile, disassemble, reverse-engineer, or attempt to bypass license
+     verification or module access controls;
+   - Remove or alter any copyright, trademark, or proprietary notices.
+
+4. NO WARRANTY
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, EXCEPT AS EXPRESSLY AGREED IN A SEPARATE COMMERCIAL AGREEMENT.

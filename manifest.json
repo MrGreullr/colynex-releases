@@ -2,17 +2,17 @@
   "schemaVersion": 1,
   "channels": {
     "canary": {
-      "version": "0.0.0-canary.10.f7d8a02",
-      "publishedAt": "2026-12-21T11:22:32Z",
+      "version": "0.0.0-canary.11.7376aab",
+      "publishedAt": "2026-12-21T11:31:34Z",
       "releaseNotesUrl": "https://github.com/MrGreullr/colynex-releases/releases/tag/canary",
       "assets": {
         "linux-x64": {
           "url": "https://github.com/MrGreullr/colynex-releases/releases/download/canary/colynex-server-linux-x64.tar.gz",
-          "sha256": "06657bf51d3eedcf5c1abf258fb7389f309cdeaadcb0dc670f967da1095cec71"
+          "sha256": "c05beeb5d04670c308838c786fcf69279bfd153421d30ff37af072a0f449bdc1"
         },
         "win-x64": {
           "url": "https://github.com/MrGreullr/colynex-releases/releases/download/canary/colynex-server-win-x64.zip",
-          "sha256": "f46c2d091301aede438939e7b89d8e1a77826de48a8256c866ebec8d88e262fd"
+          "sha256": "a06d735ce4400c07d1d21a6960c415092b46f548818baf49f1c5f0d82cf9890d"
         },
         "docker": {
           "image": "ghcr.io/mrgreullr/colynex:canary"

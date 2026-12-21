@@ -51,10 +51,17 @@ if [[ ! -f "$ENV_FILE" ]]; then
 
   cat > "$ENV_FILE" <<EOF
 ASPNETCORE_ENVIRONMENT=Production
+DatabaseProvider=${PROVIDER}
 DatabaseSettings__Provider=${PROVIDER}
 ConnectionStrings__DefaultConnection=${DEFAULT_CONN}
+ConnectionStrings__ProdDefaultConnection=${DEFAULT_CONN}
+ConnectionStrings__ProdPostgresConnection=${DEFAULT_CONN}
 Jwt__Secret=${JWT_SECRET}
+SecuritySettings__EncryptionKey=${ENC_KEY}
 EncryptionKey=${ENC_KEY}
+ControlPlaneSettings__Enabled=true
+ControlPlaneSettings__BaseUrl=https://colynex-control-plane.runasp.net
+ControlPlaneSettings__HeartbeatIntervalMinutes=360
 POSTGRES_USER=colynex
 POSTGRES_PASSWORD=${DB_PASS}
 POSTGRES_DB=colynex
@@ -99,11 +106,13 @@ services:
     volumes:
       - colynex_media:/app/media
       - colynex_logs:/app/Logs
+      - colynex_dpkeys:/root/.aspnet/DataProtection-Keys
 
 volumes:
   colynex_pgdata:
   colynex_media:
   colynex_logs:
+  colynex_dpkeys:
 EOF
   echo "[2/3] Pulling container images and starting stack..."
   (cd "$INSTALL_DIR" && docker compose pull && docker compose up -d)

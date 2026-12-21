@@ -51,10 +51,17 @@ if (-not (Test-Path $envFile)) {
 
     @"
 ASPNETCORE_ENVIRONMENT=Production
+DatabaseProvider=$provider
 DatabaseSettings__Provider=$provider
 ConnectionStrings__DefaultConnection=$conn
+ConnectionStrings__ProdDefaultConnection=$conn
+ConnectionStrings__ProdPostgresConnection=$conn
 Jwt__Secret=$jwtSecret
+SecuritySettings__EncryptionKey=$encKey
 EncryptionKey=$encKey
+ControlPlaneSettings__Enabled=true
+ControlPlaneSettings__BaseUrl=https://colynex-control-plane.runasp.net
+ControlPlaneSettings__HeartbeatIntervalMinutes=360
 POSTGRES_USER=colynex
 POSTGRES_PASSWORD=$dbPass
 POSTGRES_DB=colynex
@@ -96,11 +103,13 @@ services:
     volumes:
       - colynex_media:/app/media
       - colynex_logs:/app/Logs
+      - colynex_dpkeys:/root/.aspnet/DataProtection-Keys
 
 volumes:
   colynex_pgdata:
   colynex_media:
   colynex_logs:
+  colynex_dpkeys:
 "@ | Set-Content -Path (Join-Path $Dir "docker-compose.yml") -Encoding UTF8
 
     Push-Location $Dir
